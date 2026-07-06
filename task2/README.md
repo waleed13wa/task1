@@ -1,25 +1,97 @@
-# المهمة 2 — أساسيات الهندسة الأوامرية (Prompting Fundamentals)
+## 2. Prompts & API Outputs
 
-## 📌 تفاصيل التجربة والبيئة الأساسية
-* **النموذج المستخدم:** Gemini 1.5 Pro (LLM Chat)
-* **المهمة البرمجية الموحدة:** كتابة دالة بلغة بايثون للتحقق من صحة البريد الإلكتروني (Email Validator).
-* **الهدف من التجربة:** دراسة وتطبيق "المبادئ الخمسة للهندسة الأوامرية" (Five Principles of Prompting) وتأثيرها المباشر على جودة وموثوقية الأكواد البرمجية الناتجة عن النموذج الذكي.
+### 1. Basic Prompt
+* **Description**: A minimal request without any additional guidance, role, or context.
+* **Prompt**:
+  Write a rejection email for a job candidate.
 
----
+API Output:
+**Key things to remember when sending a rejection email:**
 
-## 📊 جدول مقارنة الأوامر الخمسة ومخرجاتها
+*   **Be Timely:** Send it as soon as a decision has been made.
+*   **Be Professional and Polite:** Always maintain a positive image for your company.
+*   **Be Clear:** Don't leave the candidate guessing.
+*   **Avoid Specific Feedback (Generally):** Unless your company has a policy for providing feedback, it's usually best to avoid giving specific reasons for rejection. This can open the door to debate or potential legal issues. Stick to general statements about "closer fit" or "other candidates."
+*   **Proofread:** Always check for typos or grammatical errors.
+*   **Personalize:** Always use the candidate's name and the correct job title.
 
-| رقم الأمر | تقنية البرومبت المستخدمة | نص الأمر الكلامي المرسل للنموذج | طبيعة المخرج البرمجي الناتج | التحليل البرمجي والتقييم لجودة المخرجات |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | **الأمر المباشر (Direct / Zero-shot)** | "اكتب كود بايثون يتأكد إذا الإيميل صح أو خطأ." | كود بدائي وسلسلة شروط عادية باستخدام `in`. | **❌ ضعيف جداً ومخاطرة:** الكود يكتفي بفحص وجود علامة `@` والنقطة فقط دون التحقق من أماكنها، مما يجعله يمرر مدخلات خاطئة تماماً (مثل `a.@.`) على أنها بريد صحيح. |
-| **2** | **تحديد الدور (Role-based Prompting)** | "تصرف كمبرمج بايثون محترف وخبير في الأمن السيبراني. اكتب دالة قوية وفعالة..." | كود احترافي مبني على التعبيرات النمطية `re` مع فحص حجم المدخلات وبنية الحماية `try-except`. | **✔️ ممتاز وعالي الأمان:** تقييد النموذج بدور الخبير الأمني جعله يستدعي أفضل الممارسات البرمجية، ويهتم بحماية الذاكرة وفحص أطوال النصوص لمنع ثغرات حقن البيانات. |
-| **3** | **المخرجات المحددة (Structured Output)** | "اكتب كود بايثون للتحقق... أريد الإجابة النهائية فقط كملف كود جاهز للنسخ دون أي مقدمات..." | ملف كود بايثون صافي ومباشر بداخل مربع النص مضافاً إليه تعليقات شارحة فقط. | **✔️ دقيق ومقيد شكلّياً:** التزم تماماً بالقيود التنسيقية التي وضعت له، ولم يكتب كلمة واحدة خارج إطار الكود والتعليقات المطلوبة، وهو مثالي للاستخدام المؤتمت المباشر. |
-| **4** | **إعطاء أمثلة (Few-shot Prompting)** | "أريد كود بايثون يتحقق... بناءً على الأمثلة التالية: (تم إعطاؤه حالات صحيحة وخاطئة محددة)..." | كود مبني يدوياً عن طريق تفكيك النص بأمر `split` ليتوافق بدقة مع الأمثلة المعطاة. | **✔️ مخصص ومركّز:** الكود الناتج جاء مصمماً خصيصاً ليعالج الحالات الشاذة الثلاث التي حددتها له الأمثلة المذكورة في البرومبت، مما جعله كوداً عملياً لحالات الاختبار الحالية. |
-| **5** | **التفكير خطوة بخطوة (Chain-of-Thought)** | "فكر خطوة بخطوة قبل كتابة الكود: ما هي الشروط الأساسية التي يجب توافرها...؟ اشرح المنطق أولاً ثم اكتب الكود..." | شرح منطقي وتسلسلي مبني على خطوات التحليل أولاً، ثم كود بايثون يترجم هذا المنطق بالتفصيل. | **🚀 الأعلى دقة منطقياً:** إجبار النموذج على كتابة وشرح المنطق وتفكيك الشروط هندسياً قبل صياغة البرمجة، حماه من الارتجال وأنتج كوداً خالياً تماماً من الثغرات المنطقية. |
+2. Improved Prompt
+Description: Enhances the base request by introducing explicit adjectives to guide the tone.
 
----
+Prompt:
+Write a professional and polite email to a job candidate rejecting their application.
 
-## 🎯 الخلاصة والبرومبت الأفضل
-أثبتت التجربة بشكل عملي أن طريقة صياغة وتوجيه الأمر (Prompt) تغير تماماً من مستوى ذكاء وتكامل المخرج البرمجي لنفس المشكلة. 
+API Output:
+We understand that this news may be disappointing, and we want to thank you again for your time and effort in applying. We wish you the best of luck in your job search and future endeavors.
 
-يعتبر **الأمر الخامس (Chain-of-Thought)** و**الأمر الثاني (Role-based)** هما الأفضل والأدق برمجياً؛ لأن إجبار النموذج على هندسة الحل منطقياً أو محاكاة شخصية خبير يمنعه من السطحية ويضمن تغطية الحالات الحرجة والشاذة في الأكواد.
+Sincerely,
+
+[Your Name]
+[Your Title]
+[Company Name]
+[Company Website (Optional)]
+
+3. Detailed Prompt
+Description: Introduces a clear persona (Role) along with specific context and dynamic variables.
+
+Prompt:
+You are an expert HR Manager. Write a formal email to a job candidate named Ahmed, thanking him for interviewing for the Software Engineer position, but politely informing him that we chose another candidate with more experience.
+
+API Output:
+This was a very competitive search, and your qualifications were impressive. We wish you the very best in your job search and future endeavors. We encourage you to keep an eye on our careers page for future opportunities that may align with your skills and experience.
+
+Sincerely,
+
+[Your Name]
+HR Manager
+[Company Name]
+[Company Website (Optional)]
+
+
+4. Creative Prompt
+Description: Shifts the perspective entirely to an empathetic tone, encouraging networking. (Note: API temperature parameter was increased to 0.7 to allow higher linguistic creativity and variation).
+
+Prompt:
+Act as a modern, empathetic HR leader at a fast-growing tech startup. Write a rejection email that is polite but highly encouraging, turning the rejection into a positive networking opportunity and leaving the candidate inspired.
+
+API Output:
+Subject: Regarding Your Application for [Role Name] at [Company Name] - A Heartfelt Thank You & Update
+
+Dear [Candidate Name],
+
+First and foremost, thank you so much for your genuine interest in [Company Name] and for taking the time to share your impressive background and vision with us for the [Role Name] position. We truly enjoyed getting to know you throughout the interview process.
+
+The enthusiasm and talent you demonstrated, particularly [mention a specific positive general quality, e.g., "your insightful questions about our roadmap," "your passion for solving complex user problems," "your innovative approach to X challenge"], truly resonated with our team. We
+
+
+5. Prompt with Clear Constraints
+Description: Enforces strict boundaries regarding length, emotional tone, and structured layout.
+
+Prompt:
+You are a professional corporate HR Recruiter. Write a formal email rejecting a candidate politely. 
+Constraints:
+- Total length must be under 120 words.
+- Tone must be professional and empathetic.
+- Include placeholders for [Candidate Name] and [Job Title].
+
+API Output:
+We received a significant number of applications from highly qualified candidates. While your qualifications were strong, we have decided to move forward with another candidate whose experience was a closer match for the specific needs of this role at this time.
+
+This was a very competitive process, and we truly appreciate your effort. We wish you the best in your job search and future endeavors.
+
+Sincerely,
+
+[Your Name/HR Department]
+[Company Name]
+
+3. Output Comparison & Analysis
+Key Observations
+The "Meta" Behavior of the Basic Prompt: Without explicit guidance or formatting boundaries, the model provided meta-instructions and advice on how to write a rejection email instead of just generating the actual email. This clearly shows that under-specified prompts leave too much room for systemic assumptions.
+
+Impact of Tone Modifiers: Adding adjectives like "professional and polite" in the Improved Prompt instantly shifted the model from giving advice to generating the actual template, though it remained generic.
+
+Persona and Context Enforcement: The Detailed Prompt successfully injected a specific corporate role (HR Manager) and acknowledged the predefined variables (Ahmed, Software Engineer, and the experience reason), proving that explicit background details yield immediate context alignment.
+
+Creativity vs. Determinism (Temperature Control): Raising the temperature to 0.7 in the Creative Prompt led to a highly emotional, non-standard vocabulary ("Heartfelt", "truly resonated"). The model went as far as generating contextual examples inside placeholders to give options for customization.
+
+Strict Boundary Compliance: The Constraints Prompt forced the model to truncate unnecessary conversational fluff, strictly aligning with the layout boundaries and producing a highly dense, professional corporate outcome under the 120-word limit.
