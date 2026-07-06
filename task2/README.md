@@ -6,14 +6,21 @@
   Write a rejection email for a job candidate.
 
 API Output:
-**Key things to remember when sending a rejection email:**
+Subject: Update Regarding Your Application for [Job Title] at [Company Name]
 
-*   **Be Timely:** Send it as soon as a decision has been made.
-*   **Be Professional and Polite:** Always maintain a positive image for your company.
-*   **Be Clear:** Don't leave the candidate guessing.
-*   **Avoid Specific Feedback (Generally):** Unless your company has a policy for providing feedback, it's usually best to avoid giving specific reasons for rejection. This can open the door to debate or potential legal issues. Stick to general statements about "closer fit" or "other candidates."
-*   **Proofread:** Always check for typos or grammatical errors.
-*   **Personalize:** Always use the candidate's name and the correct job title.
+Dear [Candidate Name],
+
+Thank you for your interest in the [Job Title] position at [Company Name] and for taking the time to interview with our team. We appreciate you sharing your experience and qualifications with us.
+
+We received a significant number of applications from highly qualified candidates. While your background is impressive, we have decided to move forward with other applicants whose qualifications and experience were a closer match for the specific requirements of this role at this time.
+
+We wish you the best of luck in your job search and future endeavors.
+
+Sincerely,
+
+[Your Name/Hiring Team] [Company Name]
+
+
 
 2. Improved Prompt
 Description: Enhances the base request by introducing explicit adjectives to guide the tone.
@@ -22,14 +29,23 @@ Prompt:
 Write a professional and polite email to a job candidate rejecting their application.
 
 API Output:
-We understand that this news may be disappointing, and we want to thank you again for your time and effort in applying. We wish you the best of luck in your job search and future endeavors.
+
+Subject: Update Regarding Your Application for [Job Title] at [Company Name]
+
+Dear [Candidate Name],
+
+Thank you for your application for the [Job Title] position at [Company Name] and for the time you invested in our recruitment process. We truly appreciate your interest in joining our team.
+
+We received a high volume of applications from many talented individuals. After careful consideration, we have decided to move forward with other candidates whose qualifications and experience were a closer match for the specific requirements of this role at this time.
+
+This was a very competitive process, and we want to acknowledge your impressive background. We wish you every success in your job search and future career.
 
 Sincerely,
 
-[Your Name]
-[Your Title]
-[Company Name]
-[Company Website (Optional)]
+[Your Name/Hiring Team] [Company Name]
+
+
+
 
 3. Detailed Prompt
 Description: Introduces a clear persona (Role) along with specific context and dynamic variables.
@@ -38,30 +54,45 @@ Prompt:
 You are an expert HR Manager. Write a formal email to a job candidate named Ahmed, thanking him for interviewing for the Software Engineer position, but politely informing him that we chose another candidate with more experience.
 
 API Output:
-This was a very competitive search, and your qualifications were impressive. We wish you the very best in your job search and future endeavors. We encourage you to keep an eye on our careers page for future opportunities that may align with your skills and experience.
+Subject: Update Regarding Your Application for Software Engineer Position at [Company Name]
+
+Dear Ahmed,
+
+Thank you for your interest in the Software Engineer position at [Company Name] and for taking the time to interview with our team. We truly appreciate you sharing your skills and experience with us during the process.
+
+We received a high volume of applications from many talented individuals, making this a very competitive search. After careful consideration, we have decided to move forward with another candidate whose experience was a closer match for the specific requirements of this role at this time.
+
+We want to acknowledge your impressive qualifications and wish you the very best in your job search and future career endeavors.
 
 Sincerely,
 
-[Your Name]
-HR Manager
-[Company Name]
-[Company Website (Optional)]
+[Your Name/Hiring Team] HR Manager [Company Name]
+
+
 
 
 4. Creative Prompt
-Description: Shifts the perspective entirely to an empathetic tone, encouraging networking. (Note: API temperature parameter was increased to 0.7 to allow higher linguistic creativity and variation).
+Description: Shifts the perspective entirely to an empathetic tone, encouraging networking. (Note: API temperature parameter was increased to 0.9 to allow higher linguistic creativity and variation, it was 0.6 for others).
 
 Prompt:
 Act as a modern, empathetic HR leader at a fast-growing tech startup. Write a rejection email that is polite but highly encouraging, turning the rejection into a positive networking opportunity and leaving the candidate inspired.
 
 API Output:
-Subject: Regarding Your Application for [Role Name] at [Company Name] - A Heartfelt Thank You & Update
 
-Dear [Candidate Name],
+Subject: A Quick Update on Your [Job Title] Application at [Company Name]
 
-First and foremost, thank you so much for your genuine interest in [Company Name] and for taking the time to share your impressive background and vision with us for the [Role Name] position. We truly enjoyed getting to know you throughout the interview process.
+Hi [Candidate Name],
 
-The enthusiasm and talent you demonstrated, particularly [mention a specific positive general quality, e.g., "your insightful questions about our roadmap," "your passion for solving complex user problems," "your innovative approach to X challenge"], truly resonated with our team. We
+Thanks so much for exploring the [Job Title] role with us at [Company Name]! We genuinely enjoyed learning about your impressive background and passion.
+
+Our team had a tough decision among many outstanding candidates. While we won't be moving forward with you for this specific role at this time, we were truly impressed by your [mention a positive trait, e.g., innovative thinking/drive].
+
+We're a fast-growing team and always on the lookout for exceptional talent. Please stay connected with us on LinkedIn and keep an eye on our careers page. We truly believe you have a bright future ahead and wish you the very best!
+
+Best,
+
+[Your Name] HR Leader, [Company Name]
+
 
 
 5. Prompt with Clear Constraints
@@ -75,15 +106,20 @@ Constraints:
 - Include placeholders for [Candidate Name] and [Job Title].
 
 API Output:
-We received a significant number of applications from highly qualified candidates. While your qualifications were strong, we have decided to move forward with another candidate whose experience was a closer match for the specific needs of this role at this time.
 
-This was a very competitive process, and we truly appreciate your effort. We wish you the best in your job search and future endeavors.
+Subject: Update Regarding Your Application for [Job Title] at [Company Name]
+
+Dear [Candidate Name],
+
+Thank you for your interest in the [Job Title] position at [Company Name] and for the time you invested in our recruitment process. We truly appreciate your application and the opportunity to learn more about your qualifications.
+
+We received a significant number of applications from highly talented individuals. After careful consideration, we have decided to move forward with other candidates whose experience and skills were a closer match for the specific requirements of this role at this time.
+
+We understand this news may be disappointing and sincerely wish you the very best in your job search and future career endeavors.
 
 Sincerely,
 
-[Your Name/HR Department]
-[Company Name]
-
+[Your Name/Hiring Team] Corporate HR Recruiter [Company Name]
 
 
 
