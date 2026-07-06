@@ -84,6 +84,9 @@ Sincerely,
 [Your Name/HR Department]
 [Company Name]
 
+
+
+
 3. Output Comparison & Analysis
 Key Observations
 The "Meta" Behavior of the Basic Prompt: Without explicit guidance or formatting boundaries, the model provided meta-instructions and advice on how to write a rejection email instead of just generating the actual email. This clearly shows that under-specified prompts leave too much room for systemic assumptions.
