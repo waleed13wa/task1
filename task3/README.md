@@ -46,7 +46,7 @@ LLM: العقل الذي يحلل ويفهم ويصنع الإجابة الذك�
 
 
 What is an API?
-For me, I see an API as a "waiter" in a restaurant. As a developer, my application cannot go directly into the kitchen (the servers of big companies like OpenAI) to fetch data. Instead, I use the API as a digital bridge; my code sends a request to it, it delivers the request to the cloud server, and then returns to me with the prepared response. Simply put, it is the communication tool that allows my software to talk to other programs and services.
+An API is an interface or a intermediary for specific services provided by a publishing source. It is utilized by a consumer within their own product or application, allowing the end-users of that product to benefit from the exact same services offered by the original provider.
 
 What is a CLI?
 The CLI used to interact with the operating system or specific software by executing sequential text commands. Instead of relying on a Graphical User Interface (GUI) and clicking buttons, I type commands into a terminal to directly instruct the system to perform tasks, such as managing files, running Docker containers, or pushing Git repositories.
