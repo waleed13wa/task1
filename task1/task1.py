@@ -15,9 +15,9 @@ client = genai.Client(api_key=api_key)
 # 3. إرسال الطلب مع المعاملات المطلوبة
 response = client.models.generate_content(
     model='gemini-2.5-flash',
-    contents='You are a professional corporate HR Recruiter. Write a formal email rejecting a candidate politely. Constraints: - Total length must be under 120 words. - Tone must be professional and empathetic. - Include placeholders for [Candidate Name] and [Job Title].',
+    contents='give me an advice',
     config=types.GenerateContentConfig(
-        temperature=0.3,
+        temperature=0.5,
         max_output_tokens=2000,
     ),
 )
