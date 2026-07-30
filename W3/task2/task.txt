@@ -1,0 +1,47 @@
+# 🎯 Day 2 Task: Context Engineering for AI Models
+
+## ❌ Before: Simple & Unstructured Prompt
+> "اكتب لي سكربت بايثون يحفظ التخفيضات حق مشروع ستيم في ملف وما يكرر الرسائل."
+
+* **Why it fails:** This prompt lacks environment details, file formats, edge cases, and structural rules, which leads to AI hallucinations or incorrect code structure.
+
+---
+
+## 2. Context Engineering Strategy
+To provide the AI model with the right information in the right order, this context document is structured as follows:
+1. **System Role & Objective:** Defining who the AI is and what it needs to achieve.
+2. **Current Stack & Dependencies:** Ensuring compatibility with existing code.
+3. **Current Implementation:** Giving baseline code so the AI doesn't rewrite existing working logic.
+4. **Target Functionality:** Step-by-step required features.
+5. **Constraints & Output Rules:** Setting boundaries to avoid extra dependencies or wrong logic.
+
+---
+
+## 🚀 After: Well-Structured Context Document (`context_document.md`)
+
+### 1. Role & Objective
+You are an expert Python Developer. Your goal is to extend an existing Steam Wishlist scraper by adding a **State Logging System** using a local `JSON` file. This prevents duplicate alert notifications across multiple script executions.
+
+---
+
+### 2. Technical Environment
+* **Language:** Python 3.10+
+* **Core Dependencies:** `curl_cffi`, `json`, `os`
+* **Storage Format:** Local JSON file (`history.json`)
+
+---
+
+### 3. Base Code Context
+Below is the existing working fetch function. Do NOT modify its core requests logic:
+
+```python
+from curl_cffi import requests
+
+STEAM_ID = "76561198352990305"
+WISHLIST_URL = f"[https://store.steampowered.com/wishlist/profiles/](https://store.steampowered.com/wishlist/profiles/){STEAM_ID}/"
+
+def fetch_wishlist_page():
+    response = requests.get(WISHLIST_URL, impersonate="chrome", verify=True)
+    if response.status_code == 200:
+        return response.text
+    raise Exception(f"Failed to load page. Status: {response.status_code}")
